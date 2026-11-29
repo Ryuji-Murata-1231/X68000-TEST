@@ -6,8 +6,10 @@
 
 | 対象 | 実行ファイル | 操作・ビルド手順 |
 |---|---|---|
-| X68000 / Human68k | [mandel.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/raw/refs/heads/main/mandel/mandel.x) | [X68000版 README](mandel/README.md) |
-| Windows 11 x64 | [mandel-win11.exe をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/raw/refs/heads/main/mandel-win11/mandel-win11.exe) | [Windows版 README](mandel-win11/README.md) |
+| X68000 / Human68k | [mandel.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel.x) | [X68000版 README](mandel/README.md) |
+| Windows 11 x64 | [mandel-win11.exe をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11.exe) | [Windows版 README](mandel-win11/README.md) |
+
+実行ファイルは [最新のRelease](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest) から配布しています。上のリンクは最新Releaseの添付ファイルを直接ダウンロードします。配布ファイルの照合には、同じReleaseにある [SHA256SUMS.txt](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/SHA256SUMS.txt) を利用できます。
 
 X68000版はMC68000・elf2x68k Newlib対応のCプログラムです。512×512・65536色で描画し、ESCによる中断と終了時の画面復元に対応しています。`mandel.x.elf` にはデバッグ情報を保持しています。
 
