@@ -1,0 +1,61 @@
+name: Release packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag (e.g. v1.1.0)'
+        required: true
+        type: string
+        default: v1.0.0
+      publish:
+        description: 'Upload packages to GitHub Releases (false = package/check only)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out automation and all version tags
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Test packaging and existing-release handling
+        run: python3 -m unittest discover -s tools -p 'test_release.py' -v
+
+      - name: Package tagged binaries and optionally publish
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          PUBLISH_RELEASE: ${{ github.event_name == 'push' || inputs.publish }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          args=(--tag "$RELEASE_TAG" --output "$RUNNER_TEMP/release-packages")
+          if [[ "$PUBLISH_RELEASE" == 'true' ]]; then
+            args+=(--publish --repository "$GITHUB_REPOSITORY")
+          fi
+          python3 tools/release.py "${args[@]}"
+
+      - name: Save generated packages for inspection
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-packages-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-packages/*
+          if-no-files-found: error
+          retention-days: 14

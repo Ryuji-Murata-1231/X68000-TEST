@@ -4,12 +4,12 @@
 
 ## プログラム
 
-| 対象 | 実行ファイル＋READMEのZIP（v1.0.0） | 実行ファイル単体 | 操作・ビルド手順 |
+| 対象 | 実行ファイル＋READMEのZIP | 実行ファイル単体 | 操作・ビルド手順 |
 |---|---|---|---|
-| X68000 / Human68k | [X68000版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/download/v1.0.0/mandel-x68000-v1.0.0.zip) | [mandel.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel.x) | [X68000版 README](mandel/README.md) |
-| Windows 11 x64 | [Windows版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/download/v1.0.0/mandel-win11-x64-v1.0.0.zip) | [mandel-win11.exe をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11.exe) | [Windows版 README](mandel-win11/README.md) |
+| X68000 / Human68k | [X68000版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-x68000.zip) | [mandel.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel.x) | [X68000版 README](mandel/README.md) |
+| Windows 11 x64 | [Windows版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11-x64.zip) | [mandel-win11.exe をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11.exe) | [Windows版 README](mandel-win11/README.md) |
 
-実行ファイルは [最新のRelease](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest) から配布しています。ZIPには各版の実行ファイルと、その版の操作説明 `README.md` が入っています。ZIPを利用する場合は、ダウンロード後に展開してから起動してください。単体の実行ファイルの照合には、同じReleaseにある [SHA256SUMS.txt](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/SHA256SUMS.txt) を利用できます。
+実行ファイルは [最新のRelease](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest) から配布しています。ZIPには各版の実行ファイルと、その版の操作説明 `README.md` が入っています。ZIPを利用する場合は、ダウンロード後に展開してから起動してください。ZIPと単体の実行ファイルの照合には、同じReleaseにある [release-SHA256SUMS.txt](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/release-SHA256SUMS.txt) を利用できます。
 
 X68000版はMC68000・elf2x68k Newlib対応のCプログラムです。512×512・65536色で描画し、ESCによる中断と終了時の画面復元に対応しています。`mandel.x.elf` にはデバッグ情報を保持しています。
 
@@ -76,6 +76,14 @@ mandel -0.5 0 1.1 500 2
 ビルドには、X68000版でelf2x68kとrun68x、Windows版でMinGW-w64 GCC・GNU Make・windresを使用します。詳細手順には開発時の `E:\X68_DEV` 配置を記載しています。別の配置では作業ディレクトリとスクリプトのパスを環境に合わせてください。
 
 両版とも `make` でビルドし、`make check` でテストします。X68000版は `make run` と `make deploy` にも対応しています。
+
+## リリースの自動化
+
+更新した実行ファイルとREADMEをコミットし、`v1.1.0` のようなタグを送信すると、GitHub Actionsが両版のZIP作成・内容確認・Releases登録を自動実行します。READMEのダウンロードリンクは最新の安定版を参照します。
+
+手動実行、公開せずZIP作成だけを確認する方法、ローカルからの実行方法は [RELEASING.md](RELEASING.md) を参照してください。コンパイルは従来の開発環境で行い、更新した実行ファイルをタグに含めます。
+
+## 動作確認の記録
 
 X68000版はXM6で描画・ESC中断・画面復元を確認済みです。Windows版は数式・座標・保存読込の自動テストとGUI操作を確認し、設定読込後のPNGが元画像と全518,400画素で一致することを確認しました。ドロップ読込機能の実際のドロップ操作は、使用した画面操作ツールの制約により未確認です。
 

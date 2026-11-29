@@ -1,0 +1,69 @@
+# リリース手順
+
+両版の実行ファイルとREADMEをZIP化し、GitHub Releasesへ登録する処理を [Release packages](.github/workflows/release.yml) で自動化しています。タグの送信で自動実行され、Actions画面からの手動実行も可能です。GitHub Actionsでは自動発行される `GITHUB_TOKEN` を使うため、追加のSecret登録は不要です。
+
+## 更新版を公開する
+
+1. X68000版とWindows版を更新し、それぞれの開発環境で `make` と `make check` を実行します。グラフィックスなどの確認は従来どおりXM6・Windowsで行います。
+2. 更新したソース・実行ファイル・各版の `README.md` をコミットし、`main` へ送信します。
+3. 新しいバージョンタグを付けて送信します。例えば次のとおりです。使用済みのタグは変更せず、新しい番号を使ってください。
+
+   ```sh
+   git tag v1.1.0
+   git push origin v1.1.0
+   ```
+
+4. [ActionsのRelease packages](https://github.com/Ryuji-Murata-1231/X68000-TEST/actions/workflows/release.yml) で成功を確認します。両ZIP・実行ファイル単体・ハッシュ一覧がReleaseに自動登録されます。
+
+このワークフローは**コミット済みの実行ファイルの梱包・配布**を担当します。コンパイルは実行しません。ソースだけを更新しても実行ファイルは変わらないため、タグを付ける前に更新版の実行ファイルもコミットしてください。ZIPに入るREADMEも、そのタグに保存した各版のものです。
+
+タグ形式は `v1.1.0` のような `v数字.数字.数字` です。`v1.1.0-rc.1` などのプレリリースにも対応し、その場合はGitHubのPre-releaseとして登録します。
+
+## Releaseに登録するファイル
+
+| ファイル | 内容 |
+|---|---|
+| `mandel-x68000.zip` | `mandel.x` とX68000版の `README.md` の2ファイル |
+| `mandel-win11-x64.zip` | `mandel-win11.exe` とWindows版の `README.md` の2ファイル |
+| `mandel.x` | X68000版の実行ファイル単体 |
+| `mandel-win11.exe` | Windows版の実行ファイル単体 |
+| `release-SHA256SUMS.txt` | 上記4ファイルのSHA-256一覧 |
+
+ZIP名はバージョンによらず固定です。トップREADMEの `releases/latest/download/...` リンクは、以後の安定版Releaseも自動的に参照します。従来の `v1.0.0` のバージョン付きZIPとハッシュ一覧も保持しています。
+
+ZIPはルート直下に2ファイルを置き、タイムスタンプと権限を固定して作成します。ZIP内の内容と元のGitオブジェクトが一致することを確認してから登録します。
+
+## 手動実行・公開前の確認
+
+1. Actionsの **Release packages → Run workflow** を開き、ブランチに `main` を選びます。
+2. `tag` に、既にGitHubへ送信したタグを指定します。自動化追加前の `v1.0.0` も指定できます。
+3. `publish` を **false** にすると、テスト・ZIP作成・内容確認だけを実行します。Releaseへの登録は行いません。生成物は実行結果のArtifactsに14日間保存されます。
+4. Releaseへ登録する場合は `publish` を **true** にします。
+
+GitHub CLIからも実行できます。
+
+```sh
+# 作成・確認のみ
+gh workflow run release.yml --ref main -f tag=v1.1.0 -f publish=false
+
+# Releaseへ登録
+gh workflow run release.yml --ref main -f tag=v1.1.0 -f publish=true
+```
+
+同じReleaseを再実行した場合、内容が一致する既存添付は保持し、不足分だけを追加します。名前が同じで内容が異なる添付がある場合は、上書きせずにエラーで止まります。その場合は内容を確認し、更新版には新しいタグを使ってください。既存のRelease本文は変更しません。新しいReleaseの場合は配布ファイルの説明も自動生成します。
+
+## ローカルから同じ処理を実行する
+
+Python 3.10以降とGitを使用します。公開する場合はGitHub CLIも必要です。スクリプトの追加パッケージは不要です。
+
+```sh
+python -m unittest discover -s tools -p test_release.py -v
+python tools/release.py --tag v1.1.0 --output dist
+
+# gh auth login 済みの環境から公開する場合
+python tools/release.py --tag v1.1.0 --output dist --publish
+```
+
+ローカル実行でも作業フォルダーの編集中ファイルは使わず、タグに保存したファイルを読み取ります。公開時はリモートタグのコミットとの一致を確認します。生成先の `dist/` はGit管理から除外しています。
+
+参考：[GitHub Actionsの手動実行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)、[GitHub CLIのRelease作成](https://cli.github.com/manual/gh_release_create)。
