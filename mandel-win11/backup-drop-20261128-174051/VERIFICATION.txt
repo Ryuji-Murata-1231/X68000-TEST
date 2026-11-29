@@ -1,0 +1,104 @@
+Windows 11 Mandelbrot verification — 2026-11-28 (JST)
+
+Build
+  Native x86-64 GCC, -std=c11 -O2 -g -Wall -Wextra.
+  The final build completed without warnings.
+  PE32+ Windows GUI executable. Standard system DLL imports only:
+    COMCTL32.dll, GDI32.dll, KERNEL32.dll, msvcrt.dll, USER32.dll.
+  No additional MinGW runtime DLL is required.
+
+Automated numerical/input tests
+  test_fractal.c passed on the Windows host.
+  Covers known interior/exterior points, strict escape radius, escape at the
+  last allowed iteration, independent recurrence comparison on a grid,
+  R < 2, coordinates, finite input, integer overflow, deep-zoom validation,
+  color values, and the cancellation callback.
+
+Observed GUI tests using the Computer Use skill
+  PASS: separate top-level parameter and drawing windows appear on startup.
+  PASS: defaults (0, 0, 1, 500, 2) render automatically to completion.
+  PASS: r=0 shows a Japanese validation message and preserves the image.
+  PASS: decimal/exponent input (0.25, 0, 1e-8, 100000000, 2) starts rendering.
+  PASS: ESC with focus on the drawing window stops the worker and reports
+        cancellation in the parameter window; controls are re-enabled.
+  PASS: Stop button independently cancels a second long rendering.
+  PASS: closing the parameter window during a third long rendering exits both
+        windows; no mandel-win11 process remains.
+  PASS: restarting succeeds; Overview changes the center to (-0.5, 0), radius
+        to 1.1, limit to 500 and R to 2; rendering completes.
+
+Final app state
+  Left running with both windows open and the Overview image completed.
+  No security settings or device settings were changed for these tests.
+
+Navigation/resolution/color update, 2026-11-28 (JST)
+  Build: no warnings with -std=c11 -O2 -g -Wall -Wextra.
+  Both test-fractal.exe and test-view.exe pass.
+  New mathematical tests cover square/widescreen pixel aspect, cursor-anchor
+  invariance during zoom in/out, clicked-point recentering, viewport limits,
+  double precision limits, escape magnitude, fractional smoothing and >1000
+  distinct interpolated colors for each palette (vs. the old 192-color cycle).
+
+  Observed GUI checks:
+    PASS: default 960x540 render with the Ocean smooth-color palette.
+    PASS: wheel up enlarges; equal wheel down returns to the original view.
+    PASS: clicking the period-2 bulb moves it to the center; coordinate fields
+          update to approximately (-1.0537037037037038, 0.020370370370370372).
+    PASS: width=800 and height=600 plus Apply changes the actual client size,
+          render title, completion status and aspect ratio (4:3).
+    PASS: maximizing renders at 3840x2126 with 11 CPU workers on this machine.
+          Overview (center -0.5,0; r=1.1; limit=500; R=2) completed in ~1.3 s.
+    PASS: Windows standard frame-sizing mode changes 960x540 to 976x540;
+          the new resolution is rendered on leaving the sizing loop and the
+          parameter size fields update. Apply Size then restores 960x540.
+    PASS: Sunset selection triggers recoloring/recalculation and completes.
+    PASS: during a long cusp calculation (center 0.25,0; r=1e-8;
+          limit=100000000; R=2), resize and three wheel-up steps supersede
+          the active computation; r becomes 5.1200000000000013e-9.
+    PASS: ESC then cancels all workers and queued rendering requests.
+    PASS: restarting this long computation and closing the parameter window
+          closes both windows and leaves no mandel-win11 process.
+
+  Original executable/source backup: backup-20261128-170101.
+  The X68000 project's files were not changed by this update.
+  Final app state: both windows open, Overview/Ocean at 960x540, completed.
+  The preview PNGs have been replaced with this updated version's screens.
+
+Evidence
+  preview-drawing.png
+  preview-parameters.png
+
+PNG and parameter persistence update, 2026-11-28 (JST)
+  Build: no warnings with -std=c11 -O2 -g -Wall -Wextra.
+  test-fractal.exe, test-view.exe and test-files.exe all pass.
+  PNG uses the Windows standard WIC codec, RGB 24-bit lossless output.
+  Additional system imports: COMDLG32 and ole32; WIC is accessed through COM.
+  No additional MinGW runtime DLL is required.
+
+  Automated persistence tests:
+    PASS: exact double-precision round trip for deep-zoom coordinates.
+    PASS: required fields, duplicates, unknown fields and unsupported
+          format/renderer versions are validated; failed parsing preserves state.
+    PASS: UTF-8 BOM and Unicode Japanese file paths.
+    PASS: saved PNG pixels decoded independently through WIC match the renderer.
+    PASS: loading settings from .mandel and from PNG metadata reproduces pixels.
+    PASS: invalid save preserves an existing valid PNG; missing file is rejected.
+
+  Observed GUI checks:
+    PASS: PNG Save, Save Settings and Load Settings buttons fit in the dialog.
+    PASS: save Overview at 960x540/Ocean through the native save dialogs using
+          Japanese filenames in test-output.
+    PASS: editing real=999 without applying it still saves the rendered center
+          real=-0.5, rather than the unapplied text.
+    PASS: change center/radius using Defaults, resize to 800x600 and choose
+          Sunset; loading GUI保存-設定.mandel restores -0.5,0 / r=1.1 /
+          limit=500 / R=2 / 960x540 / Ocean, then automatically completes.
+    PASS: save the rerendered image and decode both PNG files for comparison:
+          PNG RGB pixels match exactly: 518400 pixels.
+    PASS: after changing to Defaults again, loading GUI保存-元画像.png directly
+          restores the embedded parameters and completes rendering.
+
+  Original executable/source backup: backup-save-20261128-172522.
+  Final state: both windows open, restored Overview/Ocean, completed at 960x540.
+  Example files: test-output/GUI保存-元画像.png, GUI保存-再現.png,
+                 GUI保存-設定.mandel.

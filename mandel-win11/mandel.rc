@@ -1,0 +1,46 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 RT_MANIFEST "mandel.manifest"
+
+IDD_PARAMETERS DIALOGEX 0, 0, 318, 414
+STYLE DS_SETFONT | WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Mandelbrot — パラメータ"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "マンデルブロ集合", -1, 14, 12, 285, 14
+    LTEXT "値を変更して［描画］を押してください。", -1, 14, 30, 290, 13
+    LTEXT "中心の実部  C(real)(&A)", -1, 14, 55, 121, 12
+    EDITTEXT IDC_CREAL, 142, 52, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "中心の虚部  C(imag)(&B)", -1, 14, 80, 121, 12
+    EDITTEXT IDC_CIMAG, 142, 77, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "縦方向の半幅  r(&R)", -1, 14, 105, 121, 12
+    EDITTEXT IDC_RADIUS, 142, 102, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "反復回数上限  n limit(&N)", -1, 14, 130, 121, 12
+    EDITTEXT IDC_LIMIT, 142, 127, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "発散判定半径  R(&E)", -1, 14, 155, 121, 12
+    EDITTEXT IDC_ESCAPE, 142, 152, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "r は絶対値を使用。小数・指数表記（1e-8）に対応。", -1, 14, 176, 290, 12
+    LTEXT "R は通常 2 以上。2 未満では有界な点も発散判定します。", -1, 14, 190, 290, 12
+    LTEXT "描画サイズ  幅(&W)", -1, 14, 214, 73, 12
+    EDITTEXT IDC_WIDTH, 88, 211, 45, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "高さ(&H)", -1, 140, 214, 30, 12
+    EDITTEXT IDC_HEIGHT, 173, 211, 45, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    PUSHBUTTON "サイズ適用(&Z)", IDC_APPLY_SIZE, 227, 210, 75, 19
+    LTEXT "配色(&C)", -1, 14, 241, 65, 12
+    COMBOBOX IDC_PALETTE, 88, 237, 214, 65, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON "描画(&D)", IDC_RENDER, 14, 267, 66, 21
+    PUSHBUTTON "中断 / ESC(&S)", IDC_STOP, 87, 267, 76, 21
+    PUSHBUTTON "初期値(&I)", IDC_DEFAULTS, 170, 267, 62, 21
+    PUSHBUTTON "全体表示(&V)", IDC_OVERVIEW, 239, 267, 63, 21
+    PUSHBUTTON "PNG保存(&P)", IDC_SAVE_PNG, 14, 295, 92, 21
+    PUSHBUTTON "設定保存(&F)", IDC_SAVE_VIEW, 112, 295, 92, 21
+    PUSHBUTTON "設定読込(&L)", IDC_LOAD_VIEW, 210, 295, 92, 21
+    CONTROL "", IDC_PROGRESS, PROGRESS_CLASS, WS_BORDER, 14, 325, 288, 10
+    LTEXT "準備完了", IDC_STATUS, 14, 341, 288, 24
+    LTEXT "", IDC_VIEW_INFO, 14, 370, 288, 25
+    LTEXT "ホイール: ズーム / 左クリック: 中心移動", -1, 14, 400, 288, 11
+END

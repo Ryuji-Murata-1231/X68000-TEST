@@ -1,0 +1,61 @@
+XM6 / Codex runtime investigation, 2026-11-28 (JST)
+
+Startup error
+  CreateProcessSecurityEnvironment failed (HRESULT = 0x8007000F)
+  The low Windows error code is 15 (ERROR_INVALID_DRIVE).
+  Both sandboxed PowerShell and the Computer Use Node kernel failed before
+  executing their requested operations. Approved diagnostic PowerShell worked.
+  XM6 itself was already running.
+
+Read-only findings before recovery
+  C:, D:, E:, H:, I:, K: were accessible NTFS volumes.
+  G: was a CD-ROM drive with no media (error 21).
+  O: and P: were removable volumes and returned Windows error 433
+  (ERROR_NO_SUCH_DEVICE) from GetVolumeInformation.
+  Their volume paths were:
+    O: \\?\Volume{1007d4d7-111c-11ef-bfa7-7085c2609927}\
+    P: \\?\Volume{1007d4d8-111c-11ef-bfa7-7085c2609927}\
+  A Generic STORAGE DEVICE USB Device exposed two units under USB parent
+  USB\VID_05E3&PID_0738\000000000547.
+
+Observed recovery
+  During investigation, both USB storage units reported PnP problem code 22
+  (disabled), and O:/P: disappeared from the logical drive list.
+  The agent did not disable devices, remove drive letters, or alter security
+  configuration. After this state change and a Node kernel reset, sky.list_windows
+  succeeded, and XM6 could be selected, captured, and operated through its menus.
+  A sandboxed PowerShell command also ran, although PowerShell separately warned
+  about InitializeDefaultDrives. That warning did not prevent command execution.
+
+Assessment
+  The unavailable removable-storage state is the leading cause of the MXC
+  startup failure. Recovery correlates with removing O:/P: from enumeration.
+  The devices were not re-enabled to deliberately reproduce the failure, so
+  this is a before/after observation, not an isolated proof of the native cause.
+
+Related primary reports and official guidance
+  https://github.com/openai/codex/issues/53051
+  https://github.com/openai/codex/issues/59941
+  https://learn.chatgpt.com/docs/windows/windows-sandbox
+
+XM6 verification
+  PASS: (-0.5, 0, 1.1, 64, 2) rendered the complete Mandelbrot image and
+  displayed "Done. Any key: parameters / exit". Return exited this run.
+  PASS: (0, 0, 1, 500, 2) was interrupted while rendering by the guest ESC
+  key. The image stopped progressing and "Stopped. Any key: parameters / exit"
+  appeared. Return exited this run.
+  PASS: On exit, the graphics disappeared and the Human68k text console,
+  "Rendering stopped.", batch completion marker, and A:\> prompt reappeared.
+  The original mandel.x is used; no application source changes were required.
+  Direct clipboard paste is not supported by this guest console. Guest input
+  was sent through XM6's own software keyboard. VM no-wait was temporarily
+  enabled for rendering, with the MC68000 model unchanged. No-wait was then
+  disabled and the title returned to 100%. XM6 is left running at A:\>.
+  The display stretch was set to 1.0 for readable verification.
+  The first test batch's @echo off line was not recognized by Human68k;
+  the reusable batch uses echo off instead. This did not affect mandel.x.
+
+Evidence
+  xm6-normal.png: full image with Done message.
+  xm6-esc.png: partial image with Stopped message.
+  xm6-restored.png: restored console and prompt, normal emulation speed.

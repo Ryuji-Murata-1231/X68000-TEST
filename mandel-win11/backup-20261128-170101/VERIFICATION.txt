@@ -1,0 +1,36 @@
+Windows 11 Mandelbrot verification — 2026-11-28 (JST)
+
+Build
+  Native x86-64 GCC, -std=c11 -O2 -g -Wall -Wextra.
+  The final build completed without warnings.
+  PE32+ Windows GUI executable. Standard system DLL imports only:
+    COMCTL32.dll, GDI32.dll, KERNEL32.dll, msvcrt.dll, USER32.dll.
+  No additional MinGW runtime DLL is required.
+
+Automated numerical/input tests
+  test_fractal.c passed on the Windows host.
+  Covers known interior/exterior points, strict escape radius, escape at the
+  last allowed iteration, independent recurrence comparison on a grid,
+  R < 2, coordinates, finite input, integer overflow, deep-zoom validation,
+  color values, and the cancellation callback.
+
+Observed GUI tests using the Computer Use skill
+  PASS: separate top-level parameter and drawing windows appear on startup.
+  PASS: defaults (0, 0, 1, 500, 2) render automatically to completion.
+  PASS: r=0 shows a Japanese validation message and preserves the image.
+  PASS: decimal/exponent input (0.25, 0, 1e-8, 100000000, 2) starts rendering.
+  PASS: ESC with focus on the drawing window stops the worker and reports
+        cancellation in the parameter window; controls are re-enabled.
+  PASS: Stop button independently cancels a second long rendering.
+  PASS: closing the parameter window during a third long rendering exits both
+        windows; no mandel-win11 process remains.
+  PASS: restarting succeeds; Overview changes the center to (-0.5, 0), radius
+        to 1.1, limit to 500 and R to 2; rendering completes.
+
+Final app state
+  Left running with both windows open and the Overview image completed.
+  No security settings or device settings were changed for these tests.
+
+Evidence
+  preview-drawing.png
+  preview-parameters.png

@@ -1,0 +1,50 @@
+make: Nothing to be done for 'all'.
+timeout 20s run68 mandel-test.x
+All Mandelbrot tests passed (recurrence, limits, coordinates, input).
+timeout 20s run68 mandel.x --check 0 0 1 500 2
+C(real)=0 C(imag)=0
+r=+/-1 n limit=500 R=2
+View: real=center +/- r*16/9; imag=center +/- r.
+Parameters OK (graphics not started).
+run68 mandel.x --help
+Mandelbrot for X68000 - 512x512 / 65536 colors
+Usage: mandel [C_real C_imag r n_limit R]
+       mandel --check C_real C_imag r n_limit R
+No arguments: interactive input (Enter keeps the displayed value).
+Example: mandel -0.5 0 1.1 500 2
+--check validates parameters without graphics (usable in run68x).
+ESC stops rendering. Rendering uses software double precision.
+C(real)=-1.3581426028301899 C(imag)=-0.0390835766633972
+r=+/-1.3969838600000001e-10 n limit=18868 R=2
+View: real=center +/- r*16/9; imag=center +/- r.
+Parameters OK (graphics not started).
+C(real)=0 C(imag)=0
+r=+/-1 n limit=500 R=2
+View: real=center +/- r*16/9; imag=center +/- r.
+Parameters OK (graphics not started).
+Invalid CLI inputs correctly returned status 1.
+Symbol "main" is a function at address 0x4ae.
+Line 90 of "fractal.c" starts at address 0x1206 <mandel_escape> and ends at 0x1216 <mandel_escape+16>.
+ELF Header:
+  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, big endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           MC68000
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          786416 (bytes into file)
+  Flags:                             0x1000000, m68000
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         26
+  Section header string table index: 25
+mkdir -p "/e/X68_DEV/shared"
+cp mandel.x "/e/X68_DEV/shared/mandel.x"
+Deployed executable matches the build.

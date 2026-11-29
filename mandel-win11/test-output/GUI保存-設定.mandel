@@ -1,0 +1,10 @@
+MandelbrotView=1
+renderer=mandel-win11-smooth-v1
+real=-0.5
+imag=0
+r=1.1000000000000001
+n_limit=500
+R=2
+width=960
+height=540
+palette=ocean

@@ -1,0 +1,36 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+
+1 RT_MANIFEST "mandel.manifest"
+
+IDD_PARAMETERS DIALOGEX 0, 0, 318, 329
+STYLE DS_SETFONT | WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "Mandelbrot — パラメータ"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "マンデルブロ集合", -1, 14, 12, 285, 14
+    LTEXT "値を変更して［描画］を押してください。", -1, 14, 30, 290, 13
+    LTEXT "中心の実部  C(real)(&A)", -1, 14, 55, 121, 12
+    EDITTEXT IDC_CREAL, 142, 52, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "中心の虚部  C(imag)(&B)", -1, 14, 80, 121, 12
+    EDITTEXT IDC_CIMAG, 142, 77, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "縦方向の半幅  r(&R)", -1, 14, 105, 121, 12
+    EDITTEXT IDC_RADIUS, 142, 102, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "反復回数上限  n limit(&N)", -1, 14, 130, 121, 12
+    EDITTEXT IDC_LIMIT, 142, 127, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "発散判定半径  R(&E)", -1, 14, 155, 121, 12
+    EDITTEXT IDC_ESCAPE, 142, 152, 160, 15, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT "r は絶対値を使用。小数・指数表記（1e-8）に対応。", -1, 14, 176, 290, 12
+    LTEXT "R は通常 2 以上。2 未満では有界な点も発散判定します。", -1, 14, 190, 290, 12
+    DEFPUSHBUTTON "描画(&D)", IDC_RENDER, 14, 214, 66, 21
+    PUSHBUTTON "中断 / ESC(&S)", IDC_STOP, 87, 214, 76, 21
+    PUSHBUTTON "初期値(&I)", IDC_DEFAULTS, 170, 214, 62, 21
+    PUSHBUTTON "全体表示(&V)", IDC_OVERVIEW, 239, 214, 63, 21
+    CONTROL "", IDC_PROGRESS, PROGRESS_CLASS, WS_BORDER, 14, 247, 288, 10
+    LTEXT "準備完了", IDC_STATUS, 14, 264, 288, 15
+    LTEXT "", IDC_VIEW_INFO, 14, 284, 288, 28
+    LTEXT "描画領域 512 × 512   |   どちらの × ボタンでも終了", -1, 14, 313, 288, 11
+END
