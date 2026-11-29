@@ -33,12 +33,16 @@ ZIP名はバージョンによらず固定です。トップREADMEの `releases/
 
 ZIPはルート直下に2ファイルを置き、タイムスタンプと権限を固定して作成します。ZIP内の内容と元のGitオブジェクトが一致することを確認してから登録します。
 
-## 手動実行・公開前の確認
+Python・zlibの版が異なると、同じ内容でも圧縮後のZIPのバイト列は変わる場合があります。配布物の照合にはReleaseに添付した `release-SHA256SUMS.txt` を使用してください。
+
+## 手動実行・作成のみの確認
 
 1. Actionsの **Release packages → Run workflow** を開き、ブランチに `main` を選びます。
 2. `tag` に、既にGitHubへ送信したタグを指定します。自動化追加前の `v1.0.0` も指定できます。
 3. `publish` を **false** にすると、テスト・ZIP作成・内容確認だけを実行します。Releaseへの登録は行いません。生成物は実行結果のArtifactsに14日間保存されます。
 4. Releaseへ登録する場合は `publish` を **true** にします。
+
+新しいバージョンタグをGitHubへ送信すると、自動公開が始まります。送信前に内容を確認したい場合は、ローカルでタグを付け、下記のスクリプトを `--publish` なしで実行してZIPを確認してからタグを送信してください。
 
 GitHub CLIからも実行できます。
 
@@ -65,5 +69,14 @@ python tools/release.py --tag v1.1.0 --output dist --publish
 ```
 
 ローカル実行でも作業フォルダーの編集中ファイルは使わず、タグに保存したファイルを読み取ります。公開時はリモートタグのコミットとの一致を確認します。生成先の `dist/` はGit管理から除外しています。
+
+## 自動化の検証記録
+
+2026年11月29日に、ローカルとGitHub Actionsで5件のテストを通しました。タグの内容を使うこと、ZIP内容・再現性、無効タグの拒否、既存添付の照合・保持、初回Release作成のコマンド分岐を検証しています。
+
+- [公開なしの実行](https://github.com/Ryuji-Murata-1231/X68000-TEST/actions/runs/46267856744)：テスト、ZIP作成、Actions成果物保存が成功。
+- [公開ありの実行](https://github.com/Ryuji-Murata-1231/X68000-TEST/actions/runs/46267918087)：既存の `v1.0.0` に固定名ZIP2本と `release-SHA256SUMS.txt` を追加。従来の添付5件は同じIDのまま保持。
+- 同じ公開あり実行を再実行し、追加0件で成功。新規Release作成の分岐は自動テストで確認し、検証用の新しいバージョンは公開していません。
+- 最新Releaseのリンクから5ファイルをダウンロードし、Release側のSHA-256と照合。両ZIPの実行ファイル・READMEが `v1.0.0` のGitオブジェクトと一致し、ハッシュ一覧4件とも一致することを確認。
 
 参考：[GitHub Actionsの手動実行](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)、[GitHub CLIのRelease作成](https://cli.github.com/manual/gh_release_create)。
