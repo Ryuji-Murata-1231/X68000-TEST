@@ -1,0 +1,315 @@
+{
+  "PCG512": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 18.5,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 128,
+        "valid": 128,
+        "raw_us": 424.375,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 405.875
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 128,
+        "valid": 128,
+        "raw_us": 424.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 408.0
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 24.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 128,
+        "valid": 128,
+        "raw_us": 408.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 384.0
+    }
+  },
+  "PCG128": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 18.5,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 64,
+        "valid": 64,
+        "raw_us": 118.5625,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 100.0625
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 64,
+        "valid": 64,
+        "raw_us": 118.5625,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 102.5625
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 24.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 64,
+        "valid": 64,
+        "raw_us": 120.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 96.0
+    }
+  },
+  "PCG1024": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 832.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 816.0
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 832.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 816.0
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 32.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 800.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 768.0
+    }
+  },
+  "PCGWRAP": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 18.625,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 0,
+        "raw_us": null,
+        "wrap": 2,
+        "outside": 0
+      }
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 0,
+        "raw_us": null,
+        "wrap": 2,
+        "outside": 2
+      }
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 24.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 0,
+        "raw_us": null,
+        "wrap": 2,
+        "outside": 2
+      }
+    }
+  },
+  "PCGOVER": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 2,
+        "raw_us": 3280.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 3264.0
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 0,
+        "raw_us": null,
+        "wrap": 0,
+        "outside": 2
+      }
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 32.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 2,
+        "valid": 0,
+        "raw_us": null,
+        "wrap": 0,
+        "outside": 2
+      }
+    }
+  },
+  "PCGESC": {
+    "unsynced_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 18.625,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 512,
+        "valid": 512,
+        "raw_us": 424.3203125,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 405.6953125
+    },
+    "vblank_DISP1": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 16.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 512,
+        "valid": 512,
+        "raw_us": 424.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 408.0
+    },
+    "vblank_DISP0": {
+      "baseline": {
+        "count": 32,
+        "valid": 32,
+        "raw_us": 24.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "transfer": {
+        "count": 333,
+        "valid": 333,
+        "raw_us": 408.0,
+        "wrap": 0,
+        "outside": 0
+      },
+      "net_est_us": 384.0
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # リリース手順
 
-両版の実行ファイルとREADMEをZIP化し、GitHub Releasesへ登録する処理を [Release packages](.github/workflows/release.yml) で自動化しています。タグの送信で自動実行され、Actions画面からの手動実行も可能です。GitHub Actionsでは自動発行される `GITHUB_TOKEN` を使うため、追加のSecret登録は不要です。
+マンデルブロ集合のX68000版・Windows版と、PCG転送ベンチマークの実行ファイルとREADMEをZIP化し、GitHub Releasesへ登録する処理を [Release packages](.github/workflows/release.yml) で自動化しています。タグの送信で自動実行され、Actions画面からの手動実行も可能です。GitHub Actionsでは自動発行される `GITHUB_TOKEN` を使うため、追加のSecret登録は不要です。PCGベンチマーク追加前のタグは従来の2版だけを梱包します。
 
 ## 更新版を公開する
 
-1. X68000版とWindows版を更新し、それぞれの開発環境で `make` と `make check` を実行します。グラフィックスなどの確認は従来どおりXM6・Windowsで行います。
+1. 更新するプロジェクト（`mandel/`、`mandel-win11/`、`pcgbench/`）の開発環境で `make` と `make check` を実行します。グラフィックスなどの確認は従来どおりXM6・Windowsで行います。PCGの計時はrun68xでは検査できないため、XM6または実機を使います。
 2. 更新したソース・実行ファイル・各版の `README.md` をコミットし、`main` へ送信します。
 3. 新しいバージョンタグを付けて送信します。例えば次のとおりです。使用済みのタグは変更せず、新しい番号を使ってください。
 
@@ -13,7 +13,7 @@
    git push origin v1.1.0
    ```
 
-4. [ActionsのRelease packages](https://github.com/Ryuji-Murata-1231/X68000-TEST/actions/workflows/release.yml) で成功を確認します。両ZIP・実行ファイル単体・ハッシュ一覧がReleaseに自動登録されます。
+4. [ActionsのRelease packages](https://github.com/Ryuji-Murata-1231/X68000-TEST/actions/workflows/release.yml) で成功を確認します。ZIP3本・実行ファイル単体3本・ハッシュ一覧がReleaseに自動登録されます。
 
 このワークフローは**コミット済みの実行ファイルの梱包・配布**を担当します。コンパイルは実行しません。ソースだけを更新しても実行ファイルは変わらないため、タグを付ける前に更新版の実行ファイルもコミットしてください。ZIPに入るREADMEも、そのタグに保存した各版のものです。
 
@@ -25,9 +25,11 @@
 |---|---|
 | `mandel-x68000.zip` | `mandel.x` とX68000版の `README.md` の2ファイル |
 | `mandel-win11-x64.zip` | `mandel-win11.exe` とWindows版の `README.md` の2ファイル |
+| `pcgbench-x68000.zip` | `pcgbench.x` とPCGベンチマークの `README.md` の2ファイル |
 | `mandel.x` | X68000版の実行ファイル単体 |
 | `mandel-win11.exe` | Windows版の実行ファイル単体 |
-| `release-SHA256SUMS.txt` | 上記4ファイルのSHA-256一覧 |
+| `pcgbench.x` | PCGベンチマークの実行ファイル単体 |
+| `release-SHA256SUMS.txt` | 上記6ファイルのSHA-256一覧（PCG追加前のタグは4ファイル） |
 
 ZIP名はバージョンによらず固定です。トップREADMEの `releases/latest/download/...` リンクは、以後の安定版Releaseも自動的に参照します。従来の `v1.0.0` のバージョン付きZIPとハッシュ一覧も保持しています。
 

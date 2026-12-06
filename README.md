@@ -1,6 +1,8 @@
-# X68000 / Windows 11 マンデルブロ集合
+# X68000 / Windows 11 マンデルブロ集合・PCG転送ベンチマーク
 
 このリポジトリには、開発・検証したマンデルブロ集合描画プログラムの全プロジェクト資材を格納しています。2026年11月29日に、`E:\X68_DEV\projects\mandel` と `E:\X68_DEV\projects\mandel-win11` から収録しました。
+
+2026年12月6日に、X68000のPCG転送時間を3条件で比較する `pcgbench/` を追加しました。ソース、実行ファイル、デバッグELF、XM6の測定ログ・CSV・画面画像を収録しています。
 
 ## プログラム
 
@@ -8,6 +10,7 @@
 |---|---|---|---|
 | X68000 / Human68k | [X68000版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-x68000.zip) | [mandel.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel.x) | [X68000版 README](mandel/README.md) |
 | Windows 11 x64 | [Windows版ZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11-x64.zip) | [mandel-win11.exe をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/mandel-win11.exe) | [Windows版 README](mandel-win11/README.md) |
+| X68000 PCG転送ベンチマーク | [PCGベンチマークZIP](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/pcgbench-x68000.zip) | [pcgbench.x をダウンロード](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/pcgbench.x) | [PCGベンチマーク README](pcgbench/README.md) |
 
 実行ファイルは [最新のRelease](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest) から配布しています。ZIPには各版の実行ファイルと、その版の操作説明 `README.md` が入っています。ZIPを利用する場合は、ダウンロード後に展開してから起動してください。ZIPと単体の実行ファイルの照合には、同じReleaseにある [release-SHA256SUMS.txt](https://github.com/Ryuji-Murata-1231/X68000-TEST/releases/latest/download/release-SHA256SUMS.txt) を利用できます。
 
@@ -49,7 +52,24 @@ mandel -0.5 0 1.1 500 2
 
 **PNG保存** で画像を、**設定保存** で描画条件を保存できます。**設定読込** または描画ウィンドウへのPNG・設定ファイルのドロップで条件を復元できます。詳細は [Windows版の操作説明](mandel-win11/README.md) を参照してください。
 
+### PCG転送ベンチマーク（Human68k）
+
+1. 上の **PCGベンチマークZIP** をダウンロードし、展開します。`pcgbench.x` と `README.md` の2ファイルが入っています。
+2. `pcgbench.x` を実機またはXM6から読めるドライブへコピーし、Human68kで実行します。
+
+   ```text
+   PCGBENCH --bytes 512 --samples 128 --csv PCG512.CSV > PCG512.LOG
+   ```
+
+既定値は512バイト・各条件128回です。同期なしDISP=1、VBLANK内DISP=1、VBLANK内で転送中だけDISP=0の3条件を比較します。VBLANK待ちと転送区間を分けて計測し、桁あふれ・VBLANK外の試行を無効として扱います。ESCで中断でき、部分CSVを残して元の画面モードへ戻ります。Timer-Dが未使用の環境が必要です。
+
+XM6・10MHzで測定・ESC・復元を確認しました。**XM6の数値は実機の速度差を証明しません。実機でも同じ条件で測定してください。** 詳しい測定条件・数値は [README](pcgbench/README.md)、証拠は [検証記録](pcgbench/VERIFICATION.md) を参照してください。
+
 ## 画面画像
+
+### X68000 PCG転送ベンチマーク：測定中
+
+![PCG転送ベンチマーク：128スプライトを表示しVBLANK内DISP=1で計測中](pcgbench/evidence/xm6-running.png)
 
 ### X68000版：XM6での描画画面
 
@@ -66,6 +86,7 @@ mandel -0.5 0 1.1 500 2
 ## 収録内容
 
 - `mandel/`：X68000版のソース、Makefile、実行ファイル、デバッグELF、テスト、ビルド検証ログ、XM6の画面画像・検証記録、ゲスト用テストバッチ。
+- `pcgbench/`：PCG転送ベンチマークのソース、Makefile、実行ファイル、デバッグELF、テスト、測定ログ・CSVと独立再集計スクリプト、XM6画面画像・検証記録。
 - `mandel-win11/`：Windows版のソース、リソース、Makefile、ビルド用バッチ、実行ファイル、テスト実行ファイル、中間生成物、画面画像・検証記録。
 - `mandel-win11/test-output/`：保存・再現性検証で生成したPNGと `.mandel` 設定ファイル。
 - `mandel-win11/backup-*/`：各機能追加前のソース・実行ファイル・説明書のバックアップ。現在の実行ファイルは `mandel-win11/mandel-win11.exe` です。`mandel-win11-preview.exe` は開発時の旧版です。
@@ -79,7 +100,7 @@ mandel -0.5 0 1.1 500 2
 
 ## リリースの自動化
 
-更新した実行ファイルとREADMEをコミットし、`v1.1.0` のようなタグを送信すると、GitHub Actionsが両版のZIP作成・内容確認・Releases登録を自動実行します。READMEのダウンロードリンクは最新の安定版を参照します。
+更新した実行ファイルとREADMEをコミットし、`v1.2.0` のようなタグを送信すると、GitHub Actionsがマンデルブロ集合2版とPCGベンチマークのZIP作成・内容確認・Releases登録を自動実行します。READMEのダウンロードリンクは最新の安定版を参照します。PCGベンチマーク追加前のタグでは、従来の2版だけを梱包します。
 
 手動実行、公開せずZIP作成だけを確認する方法、ローカルからの実行方法は [RELEASING.md](RELEASING.md) を参照してください。コンパイルは従来の開発環境で行い、更新した実行ファイルをタグに含めます。
 

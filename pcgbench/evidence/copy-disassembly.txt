@@ -1,0 +1,23 @@
+
+pcgbench.x.elf:     file format elf32-m68k
+
+
+Disassembly of section .text:
+
+00001a40 <pcg_copy32>:
+    1a40:	206f 0004      	moveal %sp@(4),%a0
+    1a44:	226f 0008      	moveal %sp@(8),%a1
+    1a48:	202f 000c      	movel %sp@(12),%d0
+    1a4c:	6716           	beqs 1a64 <pcg_copy32+0x24>
+    1a4e:	5340           	subqw #1,%d0
+    1a50:	22d8           	movel %a0@+,%a1@+
+    1a52:	22d8           	movel %a0@+,%a1@+
+    1a54:	22d8           	movel %a0@+,%a1@+
+    1a56:	22d8           	movel %a0@+,%a1@+
+    1a58:	22d8           	movel %a0@+,%a1@+
+    1a5a:	22d8           	movel %a0@+,%a1@+
+    1a5c:	22d8           	movel %a0@+,%a1@+
+    1a5e:	22d8           	movel %a0@+,%a1@+
+    1a60:	51c8 ffee      	dbf %d0,1a50 <pcg_copy32+0x10>
+    1a64:	4e75           	rts
+	...

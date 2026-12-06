@@ -14,6 +14,7 @@ TAG_PATTERN = r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?"
 PACKAGES = (
     ("mandel", "mandel.x", "mandel-x68000.zip", b"HU"),
     ("mandel-win11", "mandel-win11.exe", "mandel-win11-x64.zip", b"MZ"),
+    ("pcgbench", "pcgbench.x", "pcgbench-x68000.zip", b"HU"),
 )
 
 
@@ -39,6 +40,10 @@ def package(root, tag, output):
     # Read Git objects, never dirty files or unrelated files from the checkout.
     contents = []
     for directory, executable, zip_name, magic in PACKAGES:
+        # Historical tags predate PCGBENCH. A present directory must be complete.
+        if directory == "pcgbench" and not git_bytes(
+                root, "ls-tree", "-d", "--name-only", commit, "--", directory).strip():
+            continue
         binary = git_bytes(root, "show", f"{commit}:{directory}/{executable}")
         readme = git_bytes(root, "show", f"{commit}:{directory}/README.md")
         if not binary.startswith(magic) or not readme.decode("utf-8-sig").strip():
@@ -119,18 +124,31 @@ def publish(repository, tag, commit, assets, output):
     else:
         notes = output / "release-notes.md"
         base = f"https://github.com/{repository}"
+        has_pcg = any(path.name == "pcgbench-x68000.zip" for path in assets)
+        title = "Mandelbrot / PCG transfer benchmark" if has_pcg else "Mandelbrot"
+        pcg_notes = (
+            "\n## PCG転送ベンチマーク\n\n"
+            "同期なしDISP=1／VBLANK内DISP=1／VBLANK内で転送中だけDISP=0の3条件を比較します。\n"
+            "MC68000・Newlib対応。転送量・回数の指定、CSV保存、ESC中断、終了時の画面復元に対応。\n"
+            "XM6で測定・中断・復元を確認済みです。実機の速度差は実機で測定してください。\n"
+            f"[操作方法・測定条件]({base}/blob/{tag}/pcgbench/README.md)\n\n"
+        ) if has_pcg else ""
         notes.write_text(
-            f"# Mandelbrot {tag}\n\n"
+            f"# {title} {tag}\n\n"
             "X68000版とWindows 11 x64版の実行ファイル・READMEを配布します。\n\n"
             "| ファイル | 内容・起動方法 |\n|---|---|\n"
             "| mandel-x68000.zip | mandel.x + README.md。展開後、Human68kで mandel を実行。 |\n"
             "| mandel-win11-x64.zip | mandel-win11.exe + README.md。展開後、exeをダブルクリック。 |\n"
+            + ("| pcgbench-x68000.zip | pcgbench.x + README.md。展開後、Human68kで PCGBENCH を実行。 |\n"
+               if has_pcg else "") +
             "| mandel.x / mandel-win11.exe | 各版の実行ファイル単体。 |\n"
-            "| release-SHA256SUMS.txt | 上記4ファイルのSHA-256一覧。 |\n\n"
+            + ("| pcgbench.x | PCG転送ベンチマークの実行ファイル単体。 |\n" if has_pcg else "") +
+            f"| release-SHA256SUMS.txt | 配布ファイル{len(assets) - 1}本のSHA-256一覧。 |\n\n"
+            + pcg_notes +
             f"[操作説明と検証状況]({base}/blob/{tag}/README.md)\n\n"
             f"対象コミット: {commit}\n", encoding="utf-8", newline="\n")
         command = ["gh", "release", "create", tag, *map(str, assets), "--repo", repository,
-                   "--verify-tag", "--target", commit, "--title", f"{tag} - X68000 / Windows 11 Mandelbrot",
+                   "--verify-tag", "--target", commit, "--title", f"{tag} - X68000 / Windows 11 {title}",
                    "--notes-file", str(notes)]
         command.extend(["--prerelease", "--latest=false"] if "-" in tag else ["--latest"])
         run(command)

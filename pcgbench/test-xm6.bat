@@ -1,0 +1,8 @@
+echo off
+PCGBENCH --bytes 512 --samples 128 --csv PCG512.CSV > PCG512.LOG
+PCGBENCH --bytes 128 --samples 64 --csv PCG128.CSV > PCG128.LOG
+PCGBENCH --bytes 1024 --samples 32 --tick-us 16 --csv PCG1024.CSV > PCG1024.LOG
+PCGBENCH --bytes 4096 --samples 2 --csv PCGWRAP.CSV > PCGWRAP.LOG
+PCGBENCH --bytes 4096 --samples 2 --tick-us 16 --csv PCGOVER.CSV > PCGOVER.LOG
+echo PCGBENCH_FINAL_SUITE_COMPLETE > PCGEND.LOG
+echo PCGBENCH_FINAL_SUITE_COMPLETE

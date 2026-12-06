@@ -1,0 +1,20 @@
+PCG benchmark: transfer time excludes VBLANK wait; ESC stops.
+PCGBENCH mode=12, 128 visible sprites, MOVE.L x8 + DBRA, bytes=512, samples=512
+Timer-D: 4 MHz / 16, tick=4 us, limit=1024 us. IRQs masked only per sample.
+VBLANK = GPIP bit4 low. Span includes DISP switching. Baseline = zero-byte call.
+STOP: Interrupted by ESC.
+Restore mismatches (PCG/sprites/palette/video/Timer-D): 0
+Saved video: mode=16 contrast=15 VC=0003/06e4/0020 text_palette=0000/f83e/ffc0/fffe
+1 unsynced_DISP1: valid=512/512 rejected=0 wrap=0 outside=0 disp_bad=0 readback_bad=0
+  copy_raw=424.320 us, baseline=18.625 us (32/32), net_est=405.695 us
+  raw_min=420 raw_max=428 us, span_raw=435.953 us, wall=31 cs, active_starts=461
+2 vblank_DISP1: valid=512/512 rejected=0 wrap=0 outside=0 disp_bad=0 readback_bad=0
+  copy_raw=424.000 us, baseline=16.000 us (32/32), net_est=408.000 us
+  raw_min=424 raw_max=424 us, span_raw=436.000 us, wall=923 cs, active_starts=0
+3 vblank_DISP0: valid=333/333 rejected=0 wrap=0 outside=0 disp_bad=0 readback_bad=0
+  copy_raw=408.000 us, baseline=24.000 us (32/32), net_est=384.000 us
+  raw_min=408 raw_max=408 us, span_raw=425.417 us, wall=600 cs, active_starts=0
+Some measurements invalid/incomplete; ratios suppressed. Reduce bytes or use a larger tick.
+Raw samples: PCGESC.CSV
+Mode, PCG, sprite registers/palette and Timer-D settings restored.
+Emulator timings are not proof of real-hardware PCG wait states.

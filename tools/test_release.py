@@ -38,7 +38,21 @@ class ReleaseTests(unittest.TestCase):
         _, again = release.package(self.root, "v1.2.3", self.output)
         self.assertEqual(first, {path.name: path.read_bytes() for path in again})
         self.assertEqual(len(commit), 40)
-        self.assertEqual(len((self.output / "release-SHA256SUMS.txt").read_text().splitlines()), 4)
+        with zipfile.ZipFile(self.output / "pcgbench-x68000.zip") as archive:
+            self.assertEqual(archive.namelist(), ["pcgbench.x", "README.md"])
+            self.assertEqual(archive.read("pcgbench.x"),
+                             release.git_bytes(self.root, "show", "v1.2.3:pcgbench/pcgbench.x"))
+        self.assertEqual(len((self.output / "release-SHA256SUMS.txt").read_text().splitlines()), 6)
+
+    def test_historical_tag_without_pcg_keeps_original_packages(self):
+        subprocess.run(["git", "rm", "-qr", "pcgbench"], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=Release test", "-c", "user.email=test@example.invalid",
+                        "-c", "commit.gpgsign=false", "commit", "-qm", "historical fixture"],
+                       cwd=self.root, check=True)
+        subprocess.run(["git", "tag", "v1.2.4"], cwd=self.root, check=True)
+        _, assets = release.package(self.root, "v1.2.4", self.output)
+        self.assertEqual(len(assets), 5)
+        self.assertNotIn("pcgbench-x68000.zip", [p.name for p in assets])
 
     def test_reject_invalid_or_missing_tag_before_writing(self):
         for tag in ("main", "../v1.2.3", "v1.2.3;echo", "v9.9.9"):
